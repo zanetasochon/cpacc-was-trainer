@@ -24,6 +24,7 @@ Cel: WCAG 2.2 AA. Szczegóły, sposób testowania i znane ograniczenia: [ACCESSI
 ```
 index.html          szkielet strony (landmarki, regiony aria-live)
 css/app.css         style, tokeny kolorów z kontrastami
+icons/              favicon (SVG + PNG), ikona dla iOS
 fonts/              Schibsted Grotesk (SIL OFL 1.1), hostowany lokalnie
 js/main.js          start aplikacji, przełącznik egzaminu
 js/router.js        widoki, tytuł strony, fokus po zmianie widoku
