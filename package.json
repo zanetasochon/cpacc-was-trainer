@@ -1,0 +1,35 @@
+{
+  "name": "cpacc-was-trainer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Accessible practice trainer for the IAAP CPACC and WAS exams (EN questions, PL/EN explanations).",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zanetasochon/cpacc-was-trainer.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "lint": "npm run lint:js && npm run lint:html",
+    "lint:js": "eslint .",
+    "lint:html": "html-validate index.html",
+    "test": "npm run test:data && npm run test:e2e",
+    "test:data": "node --test tests/data.test.mjs",
+    "test:e2e": "playwright test",
+    "commitlint": "commitlint --from origin/main"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.30.0"
+  }
+}
