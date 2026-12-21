@@ -1,25 +1,52 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trening CPACC i WAS</title>
-<meta name="claude:search" content="Interaktywny trener egzaminów IAAP CPACC i WAS: pytania wielokrotnego wyboru po angielsku z wyjaśnieniami po angielsku i po polsku, pułapkami językowymi, podpowiedziami EN i PL, rozwinięciami skrótów i źródłami. Tryb nauki z komentarzem po każdej odpowiedzi, egzaminy próbne na czas z wynikiem per domena i powtórka błędów. Wygląda jak karta egzaminacyjna w zieleni i różu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trening CPACC i WAS</title>
+  <meta name="description" content="Bezpłatny, dostępny trener do egzaminów IAAP CPACC i WAS: pytania po angielsku z wyjaśnieniami po angielsku i po polsku, podpowiedziami, rozwinięciami skrótów i źródłami. Tryb nauki i egzaminy próbne.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#00704a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b6b47" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<header><div class="in">
-<h1>Trening CPACC i WAS</h1>
-<p>Pytania w formacie IAAP po angielsku. Po każdej odpowiedzi dostajesz wyjaśnienie po angielsku i po polsku, pułapki językowe i źródło w BoK.</p>
-<div class="tabs" role="group" aria-label="Egzamin">
-<button id="tCPACC" aria-pressed="true">CPACC</button>
-<button id="tWAS" aria-pressed="false">WAS</button>
-</div>
-</div></header>
-<main id="app" tabindex="-1"><p id="load">Ładuję pytania…</p></main>
-<div id="sr" class="muted" aria-live="polite" style="position:absolute;left:-9999px"></div>
-<script src="js/app.js"></script>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Trening CPACC i WAS</h1>
+      <p>Pytania w formacie IAAP po angielsku. Po każdej odpowiedzi dostajesz wyjaśnienie po angielsku i po polsku, pułapki językowe i źródło w Body of Knowledge.</p>
+      <div class="exam-switch" role="group" aria-labelledby="exam-switch-label">
+        <span class="exam-switch__label" id="exam-switch-label">Egzamin:</span>
+        <button type="button" id="exam-CPACC" aria-pressed="true">CPACC</button>
+        <button type="button" id="exam-WAS" aria-pressed="false">WAS</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1" aria-busy="true">
+    <p role="status">Ładuję pytania…</p>
+    <noscript>
+      <p class="box note">Ta aplikacja potrzebuje JavaScriptu, żeby wyświetlić pytania. Włącz JavaScript w przeglądarce.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>To nie są prawdziwe pytania egzaminacyjne IAAP. Projekt nie jest powiązany z IAAP.</p>
+      <p>
+        Błąd w pytaniu albo problem z dostępnością?
+        <a href="https://github.com/zanetasochon/cpacc-was-trainer/issues">Zgłoś go w repozytorium na GitHubie</a>.
+        <a href="https://github.com/zanetasochon/cpacc-was-trainer/blob/main/ACCESSIBILITY.md">Deklaracja dostępności</a>.
+      </p>
+      <p>Pytania: CC BY 4.0, Żaneta Sochoń, „Poza Barierami”. Kod: MIT.</p>
+    </div>
+  </footer>
+
+  <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
 </body>
 </html>
