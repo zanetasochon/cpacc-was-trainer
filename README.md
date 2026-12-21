@@ -11,10 +11,10 @@ An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 646 multi
 - Postęp zapisuje się tylko w Twojej przeglądarce (localStorage).
 
 ## Ważne / Important
-- To **nie są prawdziwe pytania egzaminacyjne IAAP**. Pytania są autorskie, napisane na podstawie publicznych materiałów IAAP (Content Outline, Body of Knowledge) i źródeł, do których BoK linkuje. Każde pytanie sprawdził drugi, niezależny przegląd, ale błędy są możliwe.
-- These are **not real IAAP exam questions**. They are original items based on IAAP's public Content Outlines, Bodies of Knowledge and the sources they link to.
+- Pytania opracowane na podstawie CPACC/WAS Body of Knowledge i materiałów źródłowych do niego. Każde pytanie sprawdził drugi, niezależny przegląd, ale błędy są możliwe.
+- Questions developed from the CPACC/WAS Body of Knowledge and its source materials.
 - Progi zaliczenia w trybie egzaminu (75% / 60%) to robocze założenie, nie oficjalna wartość IAAP (IAAP podaje wynik skalowany 200–800, próg 600).
-- Not affiliated with or endorsed by IAAP.
+- **Niezależny projekt, niepowiązany z IAAP.** / **Independent project, not affiliated with IAAP.**
 
 ## Dostępność / Accessibility
 Cel: WCAG 2.2 AA. Szczegóły, sposób testowania i znane ograniczenia: [ACCESSIBILITY.md](ACCESSIBILITY.md).
