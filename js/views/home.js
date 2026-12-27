@@ -8,6 +8,8 @@ import { confirmDialog } from '../dialog.js';
 import { go, mount } from '../router.js';
 import { esc, percent, pluralQuestions } from '../utils.js';
 import { stopTimer } from './exam.js';
+import { dueCards } from './cards.js';
+import { bindSync, syncHtml } from './sync-settings.js';
 
 function domainStats(questions, domain) {
   const qs = questions.filter((q) => q.domain === domain);
@@ -39,6 +41,9 @@ export function homeView({ focus = true } = {}) {
   const domains = Object.keys(DOMAINS[exam]);
   const sections = sectionsOf(questions);
   const wrong = questions.filter((q) => progress.isWrong(q.id)).length;
+  const noted = questions.filter((q) => progress.note(q.id)).length;
+  const cards = questions.filter((q) => progress.card(q.id));
+  const due = dueCards(questions).length;
   const flagged = questions.filter((q) => progress.isFlagged(q.id)).length;
 
   const main = mount(
@@ -64,12 +69,28 @@ export function homeView({ focus = true } = {}) {
             <option value="all">Wszystkie</option>
             <option value="wrong">Moje błędy (${wrong})</option>
             <option value="flag">Oznaczone do powtórki (${flagged})</option>
+            <option value="note">Z notatką (${noted})</option>
           </select>
         </div>
       </div>
       <p id="learn-error" class="error" role="alert"></p>
       <button type="submit" class="primary">Zacznij naukę</button>
     </form>
+
+    <h2>Fiszki</h2>
+    <div class="box">
+      <p>${
+        cards.length
+          ? `Fiszki z ${exam}: ${cards.length}, do powtórki teraz: ${due}.`
+          : 'Nie masz jeszcze fiszek. Dodasz je przyciskiem „Dodaj do fiszek” pod notatką przy pytaniu.'
+      }</p>
+      ${
+        cards.length
+          ? `<div class="row">${due ? '<button type="button" class="primary" data-cards="due">Powtórz fiszki</button>' : ''}
+        <button type="button" data-cards="all">Przejrzyj wszystkie</button></div>`
+          : ''
+      }
+    </div>
 
     <h2 id="exam-title">Egzamin próbny</h2>
     <form class="box" id="exam-form" aria-labelledby="exam-title">
@@ -88,7 +109,8 @@ export function homeView({ focus = true } = {}) {
 
     <h2>Twoje wyniki</h2>
     <div class="box">
-      <p class="muted">Wyniki zapisują się tylko w tej przeglądarce (localStorage). Nic nie jest wysyłane na serwer.</p>
+      <p>Wyniki, notatki i fiszki zapisują się tylko w tej przeglądarce (localStorage), chyba że włączysz synchronizację.</p>
+      ${syncHtml()}
       <button type="button" class="danger" id="reset">Wyczyść moje wyniki</button>
     </div>`,
     { title: [exam], focus },
@@ -114,10 +136,16 @@ export function homeView({ focus = true } = {}) {
     go('exam', { start: true, minutes: limit.minutes });
   });
 
+  main.querySelectorAll('[data-cards]').forEach((b) =>
+    b.addEventListener('click', () => go('cards', { questions: b.dataset.cards === 'due' ? dueCards(questions) : cards })),
+  );
+
+  bindSync(main);
+
   main.querySelector('#reset').addEventListener('click', async () => {
     const ok = await confirmDialog({
       title: 'Wyczyścić wyniki?',
-      body: 'Usuniesz historię odpowiedzi i oznaczenia z obu egzaminów w tej przeglądarce. Tego nie da się cofnąć.',
+      body: 'Usuniesz historię odpowiedzi, oznaczenia, notatki i fiszki z obu egzaminów, także z synchronizowanej kopii. Tego nie da się cofnąć.',
       confirm: 'Wyczyść wyniki',
       danger: true,
     });

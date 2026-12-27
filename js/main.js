@@ -10,11 +10,14 @@ import { homeView } from './views/home.js';
 import { learnView } from './views/learn.js';
 import { examView, examInProgress } from './views/exam.js';
 import { resultsView } from './views/results.js';
+import { cardsView } from './views/cards.js';
+import { startSync } from './sync.js';
 
 register('home', homeView);
 register('learn', learnView);
 register('exam', examView);
 register('results', resultsView);
+register('cards', cardsView);
 
 function syncSwitch() {
   for (const exam of EXAMS) {
@@ -45,10 +48,19 @@ for (const exam of EXAMS) {
   document.getElementById(`exam-${exam}`).addEventListener('click', () => selectExam(exam));
 }
 
+/** Refresh the start page when results arrive from another device, without stealing focus. */
+function refreshHome() {
+  const main = root();
+  if (session.run || !main.querySelector('#learn-form')) return;
+  if (main.contains(document.activeElement) && document.activeElement !== main) return; // do not disturb a form in use
+  go('home', { focus: false });
+}
+
 loadQuestions()
   .then(() => {
     syncSwitch();
     go('home', { focus: false });
+    startSync(refreshHome);
   })
   .catch(() => {
     const main = root();

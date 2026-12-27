@@ -8,7 +8,8 @@ An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 646 multi
 - Online: https://zanetasochon.github.io/cpacc-was-trainer/
 - Lokalnie: `npm start` (albo `python3 -m http.server`) i otwórz `http://localhost:8000`. Plik `index.html` otwarty bezpośrednio z dysku nie zadziała, bo przeglądarka nie wczyta modułów JS ani `questions.json`.
 - Tryb nauki: komentarz po każdej odpowiedzi. Tryb egzaminu: 100 (CPACC) lub 75 (WAS) pytań, z limitem 2 h, 3 h albo bez limitu czasu, wynik per domena.
-- Postęp zapisuje się tylko w Twojej przeglądarce (localStorage).
+- Przy każdym pytaniu możesz zapisać notatkę, a po odpowiedzi dodać pytanie do fiszek. Fiszki, które umiesz, wracają po 1, 2, 4, 7 i 14 dniach.
+- Wyniki, notatki i fiszki zapisują się tylko w Twojej przeglądarce (localStorage). Opcjonalnie możesz włączyć kopię w swoim **prywatnym** repozytorium na GitHubie (sekcja „Twoje wyniki”). Trener odmawia zapisu w publicznym.
 
 ## Ważne / Important
 - Pytania opracowane na podstawie CPACC/WAS Body of Knowledge i materiałów źródłowych do niego. Każde pytanie sprawdził drugi, niezależny przegląd, ale błędy są możliwe.
@@ -32,7 +33,8 @@ js/a11y.js          komunikaty aria-live, fokus, tytuł
 js/dialog.js        dialog potwierdzenia (<dialog>)
 js/storage.js       postęp w localStorage (klucz cw.v1, zgodny z wersją 1)
 js/questions.js     wczytywanie i filtrowanie pytań
-js/views/           home, learn, exam, results, shared
+js/sync.js          opcjonalna synchronizacja z prywatnym repo (API GitHuba, bez backendu)
+js/views/           home, learn, exam, results, cards, note, sync-settings, shared
 tests/              walidacja danych, Playwright + axe-core
 ```
 

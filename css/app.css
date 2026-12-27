@@ -758,3 +758,44 @@ dialog h2 {
     border: 0;
   }
 }
+
+/* ---------- Sync settings ---------- */
+.sync-status.is-error {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.sync {
+  margin-block: 12px;
+}
+
+.sync input,
+.note-box textarea {
+  display: block;
+  width: 100%;
+  margin-block: 6px;
+  padding: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--ui-line);
+  border-radius: var(--radius);
+}
+
+/* ---------- Notes and flashcards ---------- */
+.note-box {
+  margin-block: 20px;
+}
+
+.note-box label {
+  font-weight: 600;
+}
+
+.flashcard__front {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.row[hidden] {
+  display: none;
+}

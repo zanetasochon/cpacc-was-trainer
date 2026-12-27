@@ -1,9 +1,11 @@
 /** Mock exam results: score per domain and full answer review. */
 import { DOMAINS, LEVELS } from '../config.js';
 import { session } from '../state.js';
+import { progress } from '../storage.js';
 import { announce } from '../a11y.js';
 import { go, mount } from '../router.js';
 import { esc, percent } from '../utils.js';
+import { bindNote, noteHtml } from './note.js';
 import { feedbackHtml, optionsHtml, stemHtml } from './shared.js';
 
 const level = (pc) => LEVELS.find((l) => pc >= l.min).label;
@@ -20,6 +22,12 @@ export function resultsView({ run, timeUp = false }) {
   const correct = rows.reduce((sum, r) => sum + r.ok, 0);
   const total = run.questions.length;
   const pc = percent(correct, total);
+  progress.recordExam({
+    exam: run.exam,
+    ok: correct,
+    total,
+    domains: Object.fromEntries(rows.map((r) => [r.d, { ok: r.ok, total: r.total }])),
+  });
 
   const review = run.questions
     .map((q, i) => {
@@ -31,6 +39,7 @@ export function resultsView({ run, timeUp = false }) {
         ${optionsHtml(q, { chosen: choice, reveal: true, interactive: false })}
         <p>Twoja odpowiedź: ${esc(choice || 'brak')}</p>
         ${feedbackHtml(q, choice, { level: 3, idPrefix: `review-${i}` })}
+        ${noteHtml(q)}
       </details>`;
     })
     .join('');
@@ -58,6 +67,7 @@ export function resultsView({ run, timeUp = false }) {
     { title: [`Wynik ${pc}%`, `Egzamin ${run.exam}`] },
   );
 
+  run.questions.forEach((q) => bindNote(main, q));
   main.querySelector('#home').addEventListener('click', () => go('home'));
   announce(timeUp ? `Czas minął. Wynik: ${pc} procent.` : `Wynik: ${pc} procent.`, { assertive: timeUp });
 }

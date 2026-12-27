@@ -4,6 +4,7 @@ import { progress } from '../storage.js';
 import { announce, focusElement } from '../a11y.js';
 import { go, mount } from '../router.js';
 import { percent, shuffle } from '../utils.js';
+import { bindNote, noteHtml } from './note.js';
 import { feedbackHtml, flagButtonHtml, hasHint, hintHtml, metaHtml, optionsHtml, stemHtml } from './shared.js';
 
 export function learnView({ questions }) {
@@ -34,9 +35,13 @@ function renderQuestion() {
       </div>
     </form>
     <div id="hint" class="box" hidden>${hintHtml(q, 3)}</div>
-    <div id="feedback"></div>`,
+    <div id="feedback"></div>
+    ${noteHtml(q)}`,
     { title: [`Pytanie ${n} z ${total}`, `Nauka ${session.exam}`] },
   );
+
+  let done = false;
+  const refreshNote = bindNote(main, q, { answered: () => done });
 
   const hintToggle = main.querySelector('#hint-toggle');
   hintToggle?.addEventListener('click', () => {
@@ -66,6 +71,8 @@ function renderQuestion() {
     }
     error.textContent = '';
     showFeedback(main, q, choice);
+    done = true;
+    refreshNote();
   });
 }
 

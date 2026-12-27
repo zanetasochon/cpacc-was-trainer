@@ -5,6 +5,9 @@ export const APP_TITLE = 'Trening CPACC i WAS';
 /** localStorage key. Keep it stable so existing progress is not lost. */
 export const STORAGE_KEY = 'cw.v1';
 
+/** Repository and token of the optional sync. */
+export const SYNC_KEY = 'cw.sync';
+
 export const EXAMS = ['CPACC', 'WAS'];
 
 export const DOMAINS = {
