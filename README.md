@@ -1,8 +1,8 @@
 # Trening CPACC i WAS (IAAP)
 
-Interaktywny trener do egzaminów IAAP **CPACC** i **WAS**: 646 pytań wielokrotnego wyboru po angielsku, z wyjaśnieniami po angielsku i po polsku, pułapkami językowymi, podpowiedziami (EN + PL), rozwinięciami skrótów i odnośnikami do źródeł.
+Interaktywny trener do egzaminów IAAP **CPACC** i **WAS**: 747 pytań wielokrotnego wyboru po angielsku, z wyjaśnieniami po angielsku i po polsku, pułapkami językowymi, podpowiedziami (EN + PL), rozwinięciami skrótów i odnośnikami do źródeł.
 
-An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 646 multiple-choice questions in English with explanations in English and Polish, hints, expanded abbreviations and source links.
+An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 747 multiple-choice questions in English with explanations in English and Polish, hints, expanded abbreviations and source links.
 
 ## Jak korzystać / How to use
 - Online: https://zanetasochon.github.io/cpacc-was-trainer/
@@ -14,6 +14,7 @@ An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 646 multi
 ## Ważne / Important
 - Pytania opracowane na podstawie CPACC/WAS Body of Knowledge i materiałów źródłowych do niego. Każde pytanie sprawdził drugi, niezależny przegląd, ale błędy są możliwe.
 - Questions developed from the CPACC/WAS Body of Knowledge and its source materials.
+- 89 pytań (sekcja „was-practice”) to opracowanie otwartego zbioru [was-practice](https://github.com/robfentress/was-practice) (Rob Fentress i współautorzy, CC BY-SA 4.0). Sekcja „dodatkowe” to własne pytania na luki w banku.
 - Progi zaliczenia w trybie egzaminu (75% / 60%) to robocze założenie, nie oficjalna wartość IAAP (IAAP podaje wynik skalowany 200–800, próg 600).
 - **Niezależny projekt, niepowiązany z IAAP.** / **Independent project, not affiliated with IAAP.**
 
@@ -48,7 +49,7 @@ npm test       # dane + testy dostępności i klawiatury (Playwright + axe-core)
 Commity w formacie Conventional Commits, zob. [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Format pytań
-`questions.json` to tablica obiektów: `id, exam, domain, section, topic, style, difficulty, stem, options{A–D}, answer, explanation_en, explanation_pl, traps_pl, hint_en, hint_pl, glossary, abbr, source{bok_page, urls}`.
+`questions.json` to tablica obiektów: `id, exam, domain, section, topic, style, difficulty, stem, options{A–D}, answer, explanation_en, explanation_pl, traps_pl, hint_en, hint_pl, glossary, abbr, source{bok_page, urls}`. Pytania innych autorów mają też `license` i `attribution{author, title, url, question}`.
 
 Zgłoszenia błędów: Issues w tym repozytorium.
 
@@ -56,3 +57,4 @@ Zgłoszenia błędów: Issues w tym repozytorium.
 - Kod (HTML, CSS, JS, testy): MIT, zob. `LICENSE`.
 - Font Schibsted Grotesk: SIL OFL 1.1, zob. `fonts/OFL.txt`.
 - Pytania (`questions.json`): CC BY 4.0. Możesz je kopiować i przerabiać, podając autorkę: Żaneta Sochoń, „Poza Barierami”.
+- Wyjątek: pytania z polem `license` (sekcja „was-practice”) są na licencji [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Autor oryginału: Rob Fentress i współautorzy, [was-practice](https://github.com/robfentress/was-practice). Zmiany: wybór i redakcja pytań, kolejność odpowiedzi, dodane wyjaśnienia, podpowiedzi i tłumaczenie. Przeróbki tych pytań trzeba udostępniać na tej samej licencji.

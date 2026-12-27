@@ -2,8 +2,10 @@
 import { esc, linkLabel } from '../utils.js';
 import { progress } from '../storage.js';
 
-/** Question stem: escaped, `code` spans rendered as <code>. */
-export const stemHtml = (q) => esc(q.stem).replace(/`([^`]+)`/g, '<code>$1</code>');
+/** Escaped text with `code` spans rendered as <code>. */
+const textHtml = (text) => esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+
+export const stemHtml = (q) => textHtml(q.stem);
 
 const h = (level, content, attrs = '') => `<h${level}${attrs}>${content}</h${level}>`;
 
@@ -31,7 +33,7 @@ export function optionsHtml(q, { name = 'answer', chosen, reveal = false, intera
       }
       if (reveal && isChosen && isAnswer) badges.push('<span class="badge badge--correct">Twoja odpowiedź</span>');
       const body = `<span class="option__key">${key}.</span>
-        <span class="option__body"><span lang="en">${esc(text)}</span>${badges.join('')}</span>`;
+        <span class="option__body"><span lang="en">${textHtml(text)}</span>${badges.join('')}</span>`;
       if (!interactive) return `<div class="${cls.join(' ')}">${body}</div>`;
       return `<label class="${cls.join(' ')}" data-key="${key}">
         <input type="radio" name="${name}" value="${key}"${isChosen ? ' checked' : ''}${reveal ? ' disabled' : ''}>${body}</label>`;
@@ -53,8 +55,8 @@ export function abbrHtml(q, level) {
 }
 
 export function hintHtml(q, level = 3) {
-  return `${q.hint_en ? `${h(level, 'Hint', ' lang="en"')}<p lang="en">${esc(q.hint_en)}</p>` : ''}${
-    q.hint_pl ? `${h(level, 'Podpowiedź')}<p>${esc(q.hint_pl)}</p>` : ''
+  return `${q.hint_en ? `${h(level, 'Hint', ' lang="en"')}<p lang="en">${textHtml(q.hint_en)}</p>` : ''}${
+    q.hint_pl ? `${h(level, 'Podpowiedź')}<p>${textHtml(q.hint_pl)}</p>` : ''
   }${abbrHtml(q, level)}`;
 }
 
@@ -71,6 +73,15 @@ function sourcesHtml(q, level) {
   }`;
 }
 
+const LICENSE_URLS = { 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/' };
+
+/** Author, source and licence of a question adapted from someone else's work. */
+function attributionHtml(q, level) {
+  const a = q.attribution;
+  if (!a) return '';
+  return `${h(level, 'Autor i licencja')}<p>Pytanie na podstawie <a href="${esc(a.url)}" lang="en">${esc(a.title)}</a>, autor: <span lang="en">${esc(a.author)}</span>, licencja <a href="${esc(LICENSE_URLS[q.license])}">${esc(q.license)}</a>. Zmiany: redakcja treści, kolejność odpowiedzi, wyjaśnienia, podpowiedzi i tłumaczenie.</p>`;
+}
+
 /**
  * Feedback after answering.
  * @param {object} q
@@ -85,9 +96,9 @@ export function feedbackHtml(q, choice, { level = 3, idPrefix = 'fb' } = {}) {
     : `${choice ? 'Źle.' : 'Brak odpowiedzi.'} Poprawna odpowiedź: ${esc(q.answer)}`;
   return `<section class="feedback box" aria-labelledby="${idPrefix}-verdict">
     ${h(level, verdict, ` id="${idPrefix}-verdict" class="verdict verdict--${ok ? 'correct' : 'wrong'}"`)}
-    ${h(sub, 'Explanation', ' lang="en"')}<p lang="en">${esc(q.explanation_en)}</p>
-    ${h(sub, 'Wyjaśnienie')}<p>${esc(q.explanation_pl)}</p>
-    ${q.traps_pl ? `${h(sub, 'Pułapki')}<p>${esc(q.traps_pl)}</p>` : ''}
+    ${h(sub, 'Explanation', ' lang="en"')}<p lang="en">${textHtml(q.explanation_en)}</p>
+    ${h(sub, 'Wyjaśnienie')}<p>${textHtml(q.explanation_pl)}</p>
+    ${q.traps_pl ? `${h(sub, 'Pułapki')}<p>${textHtml(q.traps_pl)}</p>` : ''}
     ${abbrHtml(q, sub)}
     ${
       q.glossary?.length
@@ -97,6 +108,7 @@ export function feedbackHtml(q, choice, { level = 3, idPrefix = 'fb' } = {}) {
         : ''
     }
     ${sourcesHtml(q, sub)}
+    ${attributionHtml(q, sub)}
   </section>`;
 }
 
