@@ -40,3 +40,13 @@ test('each exam has enough questions per domain for a mock exam', () => {
     }
   }
 });
+
+test('questions adapted from other authors carry a licence and an attribution', () => {
+  const problems = [];
+  for (const q of questions) {
+    if (!q.license && !q.attribution) continue;
+    if (q.license !== 'CC BY-SA 4.0') problems.push(`${q.id}: unexpected licence ${q.license}`);
+    for (const key of ['author', 'title', 'url']) if (!q.attribution?.[key]) problems.push(`${q.id}: missing attribution.${key}`);
+  }
+  assert.deepEqual(problems, []);
+});
