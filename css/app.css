@@ -549,6 +549,16 @@ fieldset {
   margin-top: 16px;
 }
 
+.answer-note {
+  margin-block: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--ui-line);
+}
+
+.answer-note p {
+  margin-block: 4px;
+}
+
 .plain-list {
   margin: 0;
   padding-left: 1.2em;

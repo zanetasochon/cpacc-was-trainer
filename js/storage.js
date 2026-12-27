@@ -78,7 +78,10 @@ export const progress = {
   isWrong: (id) => Boolean(state.a[id]) && !state.a[id].ok,
   isFlagged: (id) => state.f[id] > 0,
   snapshot: () => state,
-  onChange: (fn) => listeners.add(fn),
+  onChange: (fn) => {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  },
 
   record(question, choice) {
     const now = Date.now();
@@ -110,6 +113,10 @@ export const progress = {
     state.m[id] = { x: text, t: Date.now() };
     changed();
   },
+
+  /** Is the note newer than the card, so that a new card should follow? */
+  awaitsCard: (id) => Boolean(state.m[id]?.x) && state.m[id].t > (state.k[id]?.t || 0),
+  notesAwaitingCard: () => Object.keys(state.m).filter((id) => progress.awaitsCard(id)),
 
   card: (id) => (state.k[id] && !state.k[id].x ? state.k[id] : null),
   setCard(id, { front, back_en, back_pl }) {

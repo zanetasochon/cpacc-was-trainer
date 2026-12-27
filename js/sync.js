@@ -2,7 +2,8 @@
  * Optional sync with a private GitHub repository the user owns.
  *   progress.json  written here: { summary, notes, state }
  *   cards.json     written by Claude from the notes, read here:
- *                  { cards: { [questionId]: { front, back_en, back_pl, t } } }
+ *                  { auto: true, cards: { [questionId]: { front, back_en, back_pl, t } } }
+ *                  `auto` says that new notes get a card soon, so the app waits for it.
  * The token stays in this browser and is sent only to api.github.com.
  */
 import { SYNC_KEY } from './config.js';
@@ -11,6 +12,9 @@ import { allQuestions } from './questions.js';
 
 const API = 'https://api.github.com/repos/';
 const DELAY = 30000;
+const NOTE_DELAY = 2000;
+const CARD_POLL = 15000;
+const CARD_WAIT = 15 * 60000;
 const listeners = new Set();
 let config = readConfig();
 let status = { kind: 'off', text: '' };
@@ -18,6 +22,9 @@ let onRemoteChange = () => {};
 let stored = null; // canonical state known to be in the repository
 let timer = null;
 let running = null;
+let auto = false; // cards.json is filled by Claude shortly after a note
+let pollTimer = null;
+let pollUntil = 0;
 
 function readConfig() {
   try {
@@ -29,6 +36,7 @@ function readConfig() {
 }
 
 export const syncStatus = () => status;
+export const writesCards = () => Boolean(config) && auto;
 export const syncRepo = () => config?.repo || '';
 export const onSyncStatus = (fn) => {
   listeners.add(fn);
@@ -109,10 +117,39 @@ const buildNotes = (state) =>
       .map(([id, note]) => [id, { text: note.x, at: new Date(note.t).toISOString() }]),
   );
 
+/** @returns {Promise<boolean>} true when there were new cards */
+async function takeCards() {
+  const { data } = await readFile('cards.json');
+  auto = data?.auto === true;
+  return progress.mergeCards(data?.cards, new Set(allQuestions().map((q) => q.id))) > 0;
+}
+
+/** After a note: look for its card every few seconds, for a limited time. */
+function pollCards() {
+  clearTimeout(pollTimer);
+  if (!writesCards() || Date.now() > pollUntil || !progress.notesAwaitingCard().length) return;
+  pollTimer = setTimeout(async () => {
+    try {
+      if (!running && !document.hidden) await takeCards();
+    } catch {
+      /* the next round or the next sync tries again */
+    }
+    pollCards();
+  }, CARD_POLL);
+}
+
+/** Send a finished note at once, so that its card can be written now. */
+export function sendNote() {
+  if (!writesCards()) return;
+  pollUntil = Date.now() + CARD_WAIT;
+  clearTimeout(timer);
+  timer = setTimeout(syncNow, NOTE_DELAY);
+  pollCards();
+}
+
 async function run() {
   setStatus('busy', 'Synchronizuję…');
-  const known = new Set(allQuestions().map((q) => q.id));
-  let merged = progress.mergeCards((await readFile('cards.json')).data?.cards, known) > 0;
+  let merged = await takeCards();
   for (let attempt = 0; ; attempt += 1) {
     const remote = await readFile('progress.json');
     if (remote.data?.state && progress.mergeRemote(remote.data.state)) merged = true;
@@ -185,6 +222,8 @@ export async function connect(repoInput, tokenInput) {
 
 export function disconnect() {
   clearTimeout(timer);
+  clearTimeout(pollTimer);
+  auto = false;
   config = null;
   localStorage.removeItem(SYNC_KEY);
   setStatus('off', '');
@@ -196,5 +235,6 @@ export function startSync(refresh) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && config && canonical(progress.snapshot()) !== stored) syncNow();
   });
-  syncNow();
+  pollUntil = Date.now() + CARD_WAIT; // cards for notes from the previous visit
+  syncNow().then(pollCards);
 }
