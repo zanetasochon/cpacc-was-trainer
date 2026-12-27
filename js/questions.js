@@ -10,6 +10,8 @@ export async function loadQuestions(url = 'questions.json') {
   return bank;
 }
 
+export const allQuestions = () => bank;
+
 export const byExam = (exam) => bank.filter((q) => q.exam === exam);
 
 export const sectionsOf = (questions) => [...new Set(questions.map((q) => q.section))].sort();
@@ -18,7 +20,7 @@ export const sectionsOf = (questions) => [...new Set(questions.map((q) => q.sect
  * @param {object[]} questions
  * @param {{scope: string, which: string}} filter
  *   scope: '' (all) | domain id | 's:<section>'
- *   which: 'new' | 'all' | 'wrong' | 'flag'
+ *   which: 'new' | 'all' | 'wrong' | 'flag' | 'note'
  */
 export function filterQuestions(questions, { scope, which }) {
   let qs = questions;
@@ -28,5 +30,6 @@ export function filterQuestions(questions, { scope, which }) {
   if (which === 'new') qs = qs.filter((q) => !progress.isAnswered(q.id));
   if (which === 'wrong') qs = qs.filter((q) => progress.isWrong(q.id));
   if (which === 'flag') qs = qs.filter((q) => progress.isFlagged(q.id));
+  if (which === 'note') qs = qs.filter((q) => progress.note(q.id));
   return qs;
 }

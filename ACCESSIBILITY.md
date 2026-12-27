@@ -24,7 +24,7 @@
 | Preferencje | Tryb jasny/ciemny wg systemu, `prefers-reduced-motion`, tryb wysokiego kontrastu (`forced-colors`) | 1.4.11 |
 | Pomoc | Stała stopka z linkiem do zgłoszeń na każdej stronie | 3.2.6 |
 
-Kryteria 2.4.11 (Focus Not Obscured), 2.5.7 (Dragging), 3.3.7 (Redundant Entry) i 3.3.8 (Accessible Authentication) są spełnione, bo aplikacja nie ma przyklejonych elementów, przeciągania, formularzy wieloetapowych ani logowania.
+Kryteria 2.4.11 (Focus Not Obscured), 2.5.7 (Dragging), i 3.3.7 (Redundant Entry) są spełnione, bo aplikacja nie ma przyklejonych elementów, przeciągania ani formularzy wieloetapowych. 3.3.8 (Accessible Authentication): jedyne pole uwierzytelniania to token opcjonalnej synchronizacji, który można wkleić; nie trzeba go zapamiętywać ani przepisywać.
 
 ## Jak testujemy
 
