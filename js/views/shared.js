@@ -103,7 +103,7 @@ export function feedbackHtml(q, choice, { level = 3, idPrefix = 'fb' } = {}) {
     ${
       q.glossary?.length
         ? `${h(sub, 'Słowniczek')}<ul class="plain-list">${q.glossary
-            .map((g) => `<li><b lang="en">${esc(g.en)}</b> – ${esc(g.pl)}</li>`)
+            .map((g) => `<li><b lang="en">${textHtml(g.en)}</b> – ${textHtml(g.pl)}</li>`)
             .join('')}</ul>`
         : ''
     }
