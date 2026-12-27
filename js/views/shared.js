@@ -2,8 +2,14 @@
 import { esc, linkLabel } from '../utils.js';
 import { progress } from '../storage.js';
 
-/** Escaped text with `code` spans rendered as <code>. */
-const textHtml = (text) => esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+/**
+ * Escaped text with `code` spans and fenced blocks rendered as <code>
+ * (not <pre>, which is not allowed inside <legend>).
+ */
+const textHtml = (text) =>
+  esc(text)
+    .replace(/```\w*\n([\s\S]*?)\n```/g, '<code>$1</code>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
 
 export const stemHtml = (q) => textHtml(q.stem);
 
