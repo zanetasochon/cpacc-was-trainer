@@ -29,13 +29,22 @@ test('own question shows no third-party attribution', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Autor i licencja' })).toHaveCount(0);
 });
 
-test('code in answer options is rendered as code, without backticks, and fits 320 px', async ({ page }) => {
-  await answerFirst(page, 'was-practice');
-  for (let i = 0; i < 25; i += 1) {
-    await expectNoHorizontalScroll(page, `was-practice question ${i + 1}`);
-    expect(await page.locator('.option__body').allTextContents()).not.toContainEqual(expect.stringContaining('`'));
-    await page.locator('#next').click();
-    await page.locator('input[name="answer"]').first().check();
-    await page.getByRole('button', { name: 'Sprawdź' }).click();
-  }
+test('every question in the bank fits 320 px and shows no raw backticks', async ({ page }) => {
+  await openHome(page);
+  const problems = await page.evaluate(async () => {
+    const { stemHtml, optionsHtml, hintHtml, feedbackHtml } = await import('/js/views/shared.js');
+    const bank = await (await fetch('/questions.json')).json();
+    const main = document.querySelector('main');
+    const found = [];
+    for (const q of bank) {
+      main.innerHTML = `<form class="question"><fieldset><legend lang="en">${stemHtml(q)}</legend>
+        ${optionsHtml(q, { chosen: 'A', reveal: true })}</fieldset></form>
+        <div class="box">${hintHtml(q)}</div>${feedbackHtml(q, 'A')}`;
+      const overflow = document.documentElement.scrollWidth - window.innerWidth;
+      if (overflow > 0) found.push(`${q.id}: ${overflow}px overflow`);
+      if (main.textContent.includes('`')) found.push(`${q.id}: raw backtick`);
+    }
+    return found;
+  });
+  expect(problems).toEqual([]);
 });
