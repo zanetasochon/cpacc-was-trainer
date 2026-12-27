@@ -18,7 +18,7 @@
     "lint:js": "eslint .",
     "lint:html": "html-validate index.html",
     "test": "npm run test:data && npm run test:e2e",
-    "test:data": "node --test tests/data.test.mjs",
+    "test:data": "node --test tests/data.test.mjs tests/explain.test.mjs",
     "test:e2e": "playwright test",
     "commitlint": "commitlint --from origin/main"
   },

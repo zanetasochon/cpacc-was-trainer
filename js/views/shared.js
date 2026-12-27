@@ -1,6 +1,7 @@
 /** Markup helpers shared by the learn, exam and results views. */
 import { esc, linkLabel } from '../utils.js';
 import { progress } from '../storage.js';
+import { mentionedAnswers, splitByAnswer } from '../explain.js';
 
 /**
  * Escaped text with `code` spans and fenced blocks rendered as <code>
@@ -88,6 +89,29 @@ function attributionHtml(q, level) {
   return `${h(level, 'Autor i licencja')}<p>Pytanie na podstawie <a href="${esc(a.url)}" lang="en">${esc(a.title)}</a>, autor: <span lang="en">${esc(a.author)}</span>, licencja <a href="${esc(LICENSE_URLS[q.license])}">${esc(q.license)}</a>. Zmiany: redakcja treści, kolejność odpowiedzi, wyjaśnienia, podpowiedzi i tłumaczenie.</p>`;
 }
 
+const optionHtml = (q, key) => `<b>${key}. <span lang="en">${textHtml(q.options[key])}</span></b>`;
+
+/**
+ * Explanation in which the text of an answer stands next to its letter.
+ * @param {'en'|'pl'} lang
+ */
+export function explanationHtml(q, text, lang) {
+  const attr = lang === 'en' ? ' lang="en"' : '';
+  const parts = splitByAnswer(text, lang);
+  const shown = new Set(parts.flatMap((p) => p.letters));
+  const mentioned = mentionedAnswers(text).filter((key) => !shown.has(key));
+  const body = parts
+    .map(({ letters, text: t }) =>
+      letters.length
+        ? `<div class="answer-note"><p>${letters.map((key) => optionHtml(q, key)).join('<br>')}</p><p${attr}>${textHtml(t)}</p></div>`
+        : `<p${attr}>${textHtml(t)}</p>`,
+    )
+    .join('');
+  return `${body}${
+    mentioned.length ? `<div class="answer-note"><p>${mentioned.map((key) => optionHtml(q, key)).join('<br>')}</p></div>` : ''
+  }`;
+}
+
 /**
  * Feedback after answering.
  * @param {object} q
@@ -102,9 +126,9 @@ export function feedbackHtml(q, choice, { level = 3, idPrefix = 'fb' } = {}) {
     : `${choice ? 'Źle.' : 'Brak odpowiedzi.'} Poprawna odpowiedź: ${esc(q.answer)}`;
   return `<section class="feedback box" aria-labelledby="${idPrefix}-verdict">
     ${h(level, verdict, ` id="${idPrefix}-verdict" class="verdict verdict--${ok ? 'correct' : 'wrong'}"`)}
-    ${h(sub, 'Explanation', ' lang="en"')}<p lang="en">${textHtml(q.explanation_en)}</p>
-    ${h(sub, 'Wyjaśnienie')}<p>${textHtml(q.explanation_pl)}</p>
-    ${q.traps_pl ? `${h(sub, 'Pułapki')}<p>${textHtml(q.traps_pl)}</p>` : ''}
+    ${h(sub, 'Explanation', ' lang="en"')}${explanationHtml(q, q.explanation_en, 'en')}
+    ${h(sub, 'Wyjaśnienie')}${explanationHtml(q, q.explanation_pl, 'pl')}
+    ${q.traps_pl ? `${h(sub, 'Pułapki')}${explanationHtml(q, q.traps_pl, 'pl')}` : ''}
     ${abbrHtml(q, sub)}
     ${
       q.glossary?.length

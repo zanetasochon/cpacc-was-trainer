@@ -139,3 +139,50 @@ test('mock exam result is kept', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /^Wynik:/ })).toBeVisible();
   expect((await local(page)).e[0]).toMatchObject({ exam: 'CPACC', total: 100 });
 });
+
+test('explanations show the text of the answers next to their letters', async ({ page }) => {
+  await startLearn(page);
+  await page.locator('input[name=answer]').first().check();
+  await page.getByRole('button', { name: 'Sprawdź' }).click();
+  const note = page.locator('.feedback .answer-note').first();
+  const [key, text] = (await note.locator('b').first().textContent()).split(/\. (.*)/s);
+  await expect(page.locator('#question-form .option').nth('ABCD'.indexOf(key))).toContainText(text);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expectNoAxeViolations(page, 'explanation with answers');
+  await expectNoHorizontalScroll(page, 'explanation with answers');
+});
+
+test('without Claude a note becomes a card by itself after answering', async ({ page }) => {
+  await startLearn(page);
+  await page.getByLabel('Twoja notatka').fill('nie znam słowa');
+  await page.locator('input[name=answer]').first().check();
+  await expect(page.locator('[data-card]')).toBeEmpty();
+  await page.getByRole('button', { name: 'Sprawdź' }).click();
+  await expect(page.locator('[data-card]')).toContainText('Fiszka:');
+  await expect(page.locator('[data-card-status]')).toBeEmpty();
+});
+
+test('a note is sent at once and the card written by Claude appears by itself', async ({ page }) => {
+  await page.clock.install();
+  const gh = await mockGitHub(page, { files: { 'cards.json': { auto: true, cards: {} } } });
+  await seed(page, { 'cw.sync': { repo: 'me/study', token: 'test-token' } });
+  await openHome(page);
+  await expect(page.locator('#sync-status')).toContainText('Zsynchronizowano');
+  await startLearn(page);
+  await page.locator('input[name=answer]').first().check();
+  await page.getByRole('button', { name: 'Sprawdź' }).click();
+  const field = page.getByLabel('Twoja notatka');
+  await field.fill('nie rozumiem słowa evident');
+  await field.blur();
+  await expect(page.locator('[data-card-status]')).toContainText('Claude pisze fiszkę');
+  await expectNoAxeViolations(page, 'waiting for a card');
+  await page.clock.runFor(3000);
+  await expect.poll(() => Object.keys(gh.files['progress.json']?.notes || {}).length).toBe(1);
+  const [id, note] = Object.entries(gh.files['progress.json'].notes)[0];
+  gh.files['cards.json'].cards[id] = { front: 'What is evident?', back_en: 'Easy to see.', back_pl: 'Widoczny.', t: Date.parse(note.at) + 1000 };
+  await page.clock.runFor(16000);
+  await expect(page.locator('[data-card]')).toContainText('What is evident?');
+  await expect(page.locator('[data-card-status]')).toBeEmpty();
+  await page.clock.runFor(100);
+  await expect(page.locator('#live-polite')).toHaveText('Fiszka z notatki jest gotowa.');
+});
