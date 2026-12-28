@@ -141,7 +141,10 @@ test('mock exam result is kept', async ({ page }) => {
 });
 
 test('explanations show the text of the answers next to their letters', async ({ page }) => {
-  await startLearn(page);
+  // Older questions may explain the answer without letters, so use a section where every explanation has them.
+  await openHome(page);
+  await page.getByLabel('Zakres').selectOption('s:ogólne');
+  await page.getByRole('button', { name: 'Zacznij naukę' }).click();
   await page.locator('input[name=answer]').first().check();
   await page.getByRole('button', { name: 'Sprawdź' }).click();
   const note = page.locator('.feedback .answer-note').first();
