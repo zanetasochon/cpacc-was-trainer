@@ -1,8 +1,8 @@
 # Trening CPACC i WAS (IAAP)
 
-Interaktywny trener do egzaminów IAAP **CPACC** i **WAS**: 747 pytań wielokrotnego wyboru po angielsku, z wyjaśnieniami po angielsku i po polsku, pułapkami językowymi, podpowiedziami (EN + PL), rozwinięciami skrótów i odnośnikami do źródeł.
+Interaktywny trener do egzaminów IAAP **CPACC** i **WAS**: 789 pytań wielokrotnego wyboru po angielsku, z wyjaśnieniami po angielsku i po polsku, pułapkami językowymi, podpowiedziami (EN + PL), rozwinięciami skrótów i odnośnikami do źródeł.
 
-An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 747 multiple-choice questions in English with explanations in English and Polish, hints, expanded abbreviations and source links.
+An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 789 multiple-choice questions in English with explanations in English and Polish, hints, expanded abbreviations and source links.
 
 ## Jak korzystać / How to use
 - Online: https://zanetasochon.github.io/cpacc-was-trainer/
@@ -14,7 +14,7 @@ An interactive practice tool for the IAAP **CPACC** and **WAS** exams: 747 multi
 ## Ważne / Important
 - Pytania opracowane na podstawie CPACC/WAS Body of Knowledge i materiałów źródłowych do niego. Każde pytanie sprawdził drugi, niezależny przegląd, ale błędy są możliwe.
 - Questions developed from the CPACC/WAS Body of Knowledge and its source materials.
-- 89 pytań (sekcja „was-practice”) to opracowanie otwartego zbioru [was-practice](https://github.com/robfentress/was-practice) (Rob Fentress i współautorzy, CC BY-SA 4.0). Sekcja „dodatkowe” to własne pytania na luki w banku.
+- 89 pytań (sekcja „was-practice”) to opracowanie otwartego zbioru [was-practice](https://github.com/robfentress/was-practice) (Rob Fentress i współautorzy, CC BY-SA 4.0). Sekcja „dodatkowe” to własne pytania na luki w banku, a „POUR” ćwiczy przypisywanie barier i kryteriów sukcesu WCAG do czterech zasad.
 - Progi zaliczenia w trybie egzaminu (75% / 60%) to robocze założenie, nie oficjalna wartość IAAP (IAAP podaje wynik skalowany 200–800, próg 600).
 - **Niezależny projekt, niepowiązany z IAAP.** / **Independent project, not affiliated with IAAP.**
 
